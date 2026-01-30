@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+generated_song.wav
+.DS_Store
+*.wav
