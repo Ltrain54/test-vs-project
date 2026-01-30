@@ -82,3 +82,22 @@ python main.py
 ---
 
 Generated on: 2026-01-30
+
+## Execution Flow
+
+```mermaid
+flowchart TD
+  Start([Start]) --> LaunchApp[Launch App - `main.py`]
+  LaunchApp --> AnimatedLabel[Show animated `Hello World!` label]
+  AnimatedLabel --> WaitUser[Wait for user input]
+  WaitUser -->|Click Generate| Generate[Generate 2-min composition]
+  Generate --> Save[Write `generated_song.wav` (44100 Hz, 16-bit)]
+  Save --> Play[Play via `QMediaPlayer`/`QAudioOutput`]
+  Play --> PlaybackLoop{Is music playing?}
+  PlaybackLoop -->|Yes| WaitStop[User may click `Stop Music`]
+  WaitStop -->|Stop clicked| Stop[Call `media_player.stop()`]
+  PlaybackLoop -->|No (finished)| End([End])
+  Stop --> End
+```
+
+This flowchart shows the high-level execution path: app launch, UI display and animation, user-triggered generation, audio file creation, playback, and stopping playback.
